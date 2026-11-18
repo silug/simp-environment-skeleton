@@ -91,9 +91,13 @@ cp -r environments/* %{buildroot}/%{prefix}
 - The `simp`, `simp_lite` and `poss` scenarios enforce the `simp:defaults`
   profile, which restores the SIMP behavior that modules no longer apply by
   default
-- The `simp_lite` scenario turns off the ssh and libreswan firewall
-  integrations, which `simp:defaults` sets directly instead of following
-  `simp_options::firewall`
+- The `simp_lite` scenario's ssh and libreswan firewall settings follow
+  `simp_options::firewall`, which `simp:defaults` would otherwise set to
+  `true` directly, so a host that sets that key to `true` gets matching ssh
+  and libreswan firewall rules
+- The `poss` scenario sets `simp_options::firewall: false` and makes the ssh
+  and libreswan firewall settings follow it, so `simp:defaults` does not turn
+  on firewalld there
 - Use the structured `networking` facts in `hiera.yaml` and the `site.pp`
   example; OpenVox 8+ agents don't send the legacy `fqdn`, `hostname` and
   `domain` facts, so per-host and per-domain data never matched

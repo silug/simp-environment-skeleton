@@ -103,6 +103,8 @@ cp -r environments/* %{buildroot}/%{prefix}
   `domain` facts, so per-host and per-domain data never matched
 - Drop the deprecated `iptables::use_firewalld` setting; firewalld is the
   `iptables` module's default backend
+- The puppet server's host data sets the `puppetdb` module to install the
+  `openvoxdb` and `openvoxdb-termini` packages
 
 * Mon Nov 16 2026 hcaballero2 <hcaballero02@gmail.com> - 7.4.0-1
 - Replace `simp_options::haveged` with `pupmod::rngd` and the `rngd` service

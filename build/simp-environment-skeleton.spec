@@ -1,7 +1,50 @@
+%{lua:
+--
+-- When building the RPM, declare macro 'pup_module_info_dir' with the path to
+-- the top-level project directory.  This directory should contain the
+-- following items:
+--   * 'build' directory
+--   * 'README.md' file
+--
+package_release = '1'
+local potential_src_dirs = {
+  rpm.expand('%{pup_module_info_dir}'),
+  rpm.expand('%{_sourcedir}'),
+  posix.getcwd(),
+}
+local src_dir = "\0"
+
+for _k,dir in pairs(potential_src_dirs) do
+  if (posix.stat(dir .. '/build', 'type') == 'directory') and (posix.stat(dir .. '/README.md', 'type') == 'regular') then
+    src_dir = dir
+    break
+  end
+end
+
+if src_dir == "\0" then
+  error(
+    "FATAL: Cannot determine RPM project's src_dir!\n" ..
+    "\t* Paths tried: '" .. table.concat(potential_src_dirs, "', '") .."\n" ..
+    "\t* PROTIP: Declare macro %pup_module_info_dir\n"
+  )
+end
+
+-- Snag the RPM-specific items out of the 'build/rpm_metadata' directory
+rel_file = (io.open(src_dir .. "/build/rpm_metadata/release", "r") or io.open(src_dir .. "/release", "r"))
+if rel_file then
+  for line in rel_file:lines() do
+    if not (line:match("^%s*#") or line:match("^%s*$")) then
+      package_release = line
+      break
+    end
+  end
+end
+}
+
 Summary: The SIMP Environment Skeleton
 Name: simp-environment-skeleton
 Version: 8.0.0
-Release: 1%{?dist}
+Release: %{lua: print(package_release)}%{?dist}
 # The entire source code is Apache License 2.0 except the following, which are
 # OpenSSL:
 #  * environments/secondary/FakeCA/CA
@@ -103,6 +146,8 @@ cp -r environments/* %{buildroot}/%{prefix}
   `domain` facts, so per-host and per-domain data never matched
 - Drop the deprecated `iptables::use_firewalld` setting; firewalld is the
   `iptables` module's default backend
+- Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
+  get a new release instead of replacing the published RPMs
 
 * Mon Nov 16 2026 hcaballero2 <hcaballero02@gmail.com> - 7.4.0-1
 - Replace `simp_options::haveged` with `pupmod::rngd` and the `rngd` service

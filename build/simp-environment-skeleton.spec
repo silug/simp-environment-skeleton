@@ -146,6 +146,8 @@ cp -r environments/* %{buildroot}/%{prefix}
   `domain` facts, so per-host and per-domain data never matched
 - Drop the deprecated `iptables::use_firewalld` setting; firewalld is the
   `iptables` module's default backend
+- The puppet server's host data sets the `puppetdb` module to install the
+  `openvoxdb` and `openvoxdb-termini` packages
 - Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
   get a new release instead of replacing the published RPMs
 

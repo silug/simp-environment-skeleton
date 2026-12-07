@@ -48,5 +48,10 @@ rsyslog::udp_listen_address: '127.0.0.1'
 # puppetserver messages regarding node compile times, etc...
 # pupmod::master::log_level: INFO
 
+# If you run PuppetDB (simp::puppetdb or the puppetdb classes), install the
+# OpenVox packages instead of the Perforce PuppetDB packages.
+puppetdb::puppetdb_package: openvoxdb
+puppetdb::master::config::terminus_package: openvoxdb-termini
+
 simp::classes:
   - 'simp::server'

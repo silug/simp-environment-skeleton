@@ -43,7 +43,7 @@ end
 
 Summary: The SIMP Environment Skeleton
 Name: simp-environment-skeleton
-Version: 8.0.0
+Version: 8.1.0
 Release: %{lua: print(package_release)}%{?dist}
 # The entire source code is Apache License 2.0 except the following, which are
 # OpenSSL:
@@ -128,6 +128,12 @@ cp -r environments/* %{buildroot}/%{prefix}
 %attr(0755,-,-) %{prefix}/secondary/FakeCA/usergen_nopass.sh
 
 %changelog
+* Tue Dec 15 2026 Steven Pritchard <steve@sicura.us> - 8.1.0-1
+- The `simp`, `simp_lite` and `poss` scenarios set `lookup_options` to merge
+  `compliance_engine::enforcement` with `unique`, so a profile list set in
+  `common.yaml` or a host's file is added to `simp:defaults` instead of
+  replacing it; profiles from higher-priority levels come first
+
 * Mon Nov 16 2026 Steven Pritchard <steve@sicura.us> - 8.0.0-1
 - Add a Compliance Engine level (`compliance_engine::enforcement`) at the
   bottom of `hiera.yaml`; it requires the simp/compliance_engine module

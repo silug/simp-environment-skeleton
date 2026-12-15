@@ -20,15 +20,17 @@ simp::scenario: 'poss'
 # `simp:defaults` restores the SIMP behavior that modules no longer apply
 # by default.
 #
-# To enforce a DISA STIG profile, list it *before* `simp:defaults`; for scalar
-# values the first-listed profile wins:
+# Lists set at other Hiera levels are merged with this one, and profiles
+# from higher-priority levels come first. For scalar values the first-listed
+# profile wins, so to enforce a DISA STIG profile on top of `simp:defaults`,
+# add it in common.yaml or a host's file:
 #
 #   compliance_engine::enforcement:
 #     - disa:mac-1:classified
-#     - simp:defaults
-#
-# Setting this key at a higher Hiera level replaces this list; it is not
-# merged.
+lookup_options:
+  compliance_engine::enforcement:
+    merge: unique
+
 compliance_engine::enforcement:
   - simp:defaults
 
